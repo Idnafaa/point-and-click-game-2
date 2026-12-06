@@ -314,7 +314,8 @@ function paintLampRoom(c, s, t) {
   T.shape(c, [[304, 132], [416, 132], [360, 104]], '#10181f');
   if (s.flags.wickIn) T.box(c, 352, 226, 16, 26, '#e8e2d2');
   if (s.flags.oiled) T.disc(c, 360, 300, 26, 8, '#d9a441');
-  c.fillStyle = '#e8dcc0'; c.font = '13px Georgia, serif'; c.fillText('THE GREAT LAMP', 304, 386);
+  // The name plate sits high on the right, clear of Mira and the lamp glass.
+  c.fillStyle = '#e8dcc0'; c.font = '13px Georgia, serif'; c.fillText('THE GREAT LAMP', 560, 120);
   T.rain(c, t + 5, 30);
 }
 

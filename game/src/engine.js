@@ -275,12 +275,18 @@ class Night {
     ctx.fillStyle = '#f2ead6';
     ctx.font = '16px Georgia, serif';
     this.wrap(this.dialogue, 70, DIALOGUE_Y + 22, W - 86, 19);
-    // Inventory strip.
+    // Inventory strip, with a line naming whatever Mira is holding.
     ctx.fillStyle = '#0d141c';
     ctx.fillRect(0, INV_Y, W, 640 - INV_Y);
     ctx.fillStyle = '#8fa6b8';
     ctx.font = '13px Georgia, serif';
     ctx.fillText('INVENTORY', 16, INV_Y + 20);
+    if (this.selected) {
+      ctx.fillStyle = '#ffd873';
+      ctx.textAlign = 'right';
+      ctx.fillText(`Holding: ${ITEMS[this.selected].name} — click a hotspot to use it`, W - 16, INV_Y + 20);
+      ctx.textAlign = 'left';
+    }
     this.inv.forEach((id, i) => {
       const x = 16 + i * 76;
       const y = INV_Y + 26;
